@@ -48,6 +48,11 @@ Set DNS for chrooted environment
 echo "nameserver 208.67.222.222" > etc/resolv.conf
 ```
 
+Set fstab
+```
+echo "/dev/sda1 / ext4 defaults 1 1" > etc/defaults
+```
+
 Enter chroot
 ```
 mount -t devtmpfs none dev
