@@ -64,13 +64,13 @@ tar xf ../ubuntu-core-16.04-beta2-core-amd64.tar.gz
 
 Set hostname, hosts, network interfaces, and DNS for chrooted environment
 ```
-echo "wisnuc" > etc/hostname
-echo "127.0.0.1 localhost" > etc/hosts
-echo "127.0.1.1 wisnuc" > etc/hostname
-echo "auto lo, eth0" > etc/network/interfaces
-echo "iface lo inet loopback" >> etc/network/interfaces
-echo "iface eth0 inet dhcp" >> etc/network/interfaces
-echo "nameserver 208.67.222.222" > etc/resolv.conf
+echo "wisnuc"                      > etc/hostname
+echo "127.0.0.1 localhost"         > etc/hosts
+echo "127.0.1.1 wisnuc"            > etc/hosts
+echo "auto lo, eth0"               > etc/network/interfaces
+echo "iface lo inet loopback"     >> etc/network/interfaces
+echo "iface eth0 inet dhcp"       >> etc/network/interfaces
+echo "nameserver 208.67.222.222"   > etc/resolv.conf
 ```
 
 Enter chroot
@@ -84,7 +84,7 @@ chroot .
 Install kernel. You can use `apt-cache search linux-image` to figure out the latest kernel available.
 ```
 apt-get update
-apt-get install linux-image-4.4.0-16-generic
+apt-get install linux-image-4.4.0-16-generic net-tools iproute2 nano
 ```
 
 During installation, `update-grub` will ask for the boot device, select `/dev/sda`.
