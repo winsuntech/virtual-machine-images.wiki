@@ -62,9 +62,14 @@ Extract the rootfs
 tar xf ../ubuntu-core-16.04-beta2-core-amd64.tar.gz
 ```
 
-Set DNS for chrooted environment
-
+Set hostname, hosts, network interfaces, and DNS for chrooted environment
 ```
+echo "wisnuc" > etc/hostname
+echo "127.0.0.1 localhost" > etc/hosts
+echo "127.0.1.1 wisnuc" > etc/hostname
+echo "auto lo, eth0" > etc/network/interfaces
+echo "iface lo inet loopback" >> etc/network/interfaces
+echo "iface eth0 inet dhcp" >> etc/network/interfaces
 echo "nameserver 208.67.222.222" > etc/resolv.conf
 ```
 
