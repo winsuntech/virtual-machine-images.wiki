@@ -67,9 +67,10 @@ Set hostname, hosts, network interfaces, and DNS for chrooted environment
 echo "wisnuc"                      > etc/hostname
 echo "127.0.0.1 localhost"         > etc/hosts
 echo "127.0.1.1 wisnuc"            > etc/hosts
-echo "auto lo, eth0"               > etc/network/interfaces
-echo "iface lo inet loopback"     >> etc/network/interfaces
-echo "iface eth0 inet dhcp"       >> etc/network/interfaces
+echo "[Match]"                     > /etc/systemd/network/wired.network
+echo "Name=enp1s0"                >> /etc/systemd/network/wired.network
+echo "[Network]"                  >> /etc/systemd/network/wired.network
+echo "DHCP=ipv4"                  >> /etc/systemd/network/wired.network
 echo "nameserver 208.67.222.222"   > etc/resolv.conf
 ```
 
@@ -97,6 +98,12 @@ echo "root:123456" | chpasswd
 Set fstab
 ```
 echo "/dev/sda1 / ext4 defaults 1 1" > etc/defaults
+```
+
+Enable networkd & resolved
+```
+systemctl enable systemd-networkd
+systemctl enable systemd-resolved
 ```
 
 Now, the basic installation will work if you shutdown the VM, remove the ISO image and restart the VM.
