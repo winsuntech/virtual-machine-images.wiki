@@ -69,13 +69,9 @@ Change root password
 echo "root:123456" | chpasswd
 ```
 
-Now, the basic installation will work if you shutdown the VM and remove the ISO.
+Now, the basic installation will work if you shutdown the VM, remove the ISO image and restart the VM.
+
+# Go Further
 
 
-adduser xenial
-addgroup xenial adm
-addgroup xenial sudo
-
-exit
-umount
 
