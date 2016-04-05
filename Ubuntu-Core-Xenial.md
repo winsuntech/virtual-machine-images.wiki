@@ -106,6 +106,12 @@ systemctl enable systemd-networkd
 systemctl enable systemd-resolved
 ```
 
+Exit chroot and cleanup
+```
+exit
+umount sys proc dev
+```
+
 Now, the basic installation will work if you shutdown the VM, remove the ISO image and restart the VM.
 
 # Go Further
