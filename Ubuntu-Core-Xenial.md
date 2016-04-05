@@ -40,7 +40,7 @@ Put `ubuntu-core-16.04-beta2-core-amd64.tar.gz` here. You can download it from b
 ```
 # scp ma@192.168.1.120:Downloads/ubuntu-core-16.04-beta2-core-amd64.tar.gz
 # ls
-`ubuntu-core-16.04-beta2-core-amd64.tar.gz`
+ubuntu-core-16.04-beta2-core-amd64.tar.gz
 ```
 
 Create partitions on /dev/sda and format it with ext4.
